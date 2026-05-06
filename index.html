@@ -4,20 +4,21 @@
   <meta charset="utf-8" />
   <title>VR Art Gallery</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aframe-teleport-controls@0.3.1/dist/aframe-teleport-controls.min.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
   <style>
-    #plaque-overlay {
+    #plaque {
       display: none;
       position: fixed;
-      bottom: 40px;
+      bottom: 36px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0,0,0,0.82);
+      background: rgba(10,10,10,0.86);
       color: #fff;
-      padding: 18px 28px;
+      padding: 16px 26px;
       border-radius: 10px;
-      max-width: 480px;
+      max-width: 500px;
+      width: 90%;
       text-align: center;
       font-family: Georgia, serif;
       font-size: 15px;
@@ -25,214 +26,245 @@
       z-index: 9999;
       pointer-events: none;
     }
-    #plaque-overlay h2 { margin: 0 0 4px; font-size: 18px; }
-    #plaque-overlay .meta { font-style: italic; color: #ccc; font-size: 13px; margin-bottom: 8px; }
+    #plaque h2 { margin: 0 0 3px; font-size: 19px; }
+    #plaque .meta { font-style: italic; color: #bbb; font-size: 13px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
-  <div id="plaque-overlay">
-    <h2 id="po-title"></h2>
-    <div class="meta" id="po-meta"></div>
-    <p id="po-desc"></p>
-  </div>
 
-  <a-scene
-    vr-mode-ui="enabled: true"
-    renderer="antialias: true; colorManagement: true"
-    shadow="type: pcfsoft"
-    loading-screen="backgroundColor: #1a1a2e">
+<div id="plaque">
+  <h2 id="p-title"></h2>
+  <div class="meta" id="p-meta"></div>
+  <p id="p-desc" style="margin:0"></p>
+</div>
 
-    <a-assets timeout="30000">
-      <!-- Artwork images from Met Museum and NGA open access -->
-      <img id="art01" src="https://images.metmuseum.org/CRDImages/ep/original/DT1567.jpg" crossorigin="anonymous"/>
-      <img id="art02" src="https://images.metmuseum.org/CRDImages/ep/original/DT1503.jpg" crossorigin="anonymous"/>
-      <img id="art03" src="https://images.metmuseum.org/CRDImages/ep/original/DT1947.jpg" crossorigin="anonymous"/>
-      <img id="art04" src="https://images.metmuseum.org/CRDImages/ep/original/DT1502.jpg" crossorigin="anonymous"/>
-      <img id="art05" src="https://images.metmuseum.org/CRDImages/ep/original/DT46.jpg"   crossorigin="anonymous"/>
-      <img id="art06" src="https://images.metmuseum.org/CRDImages/ep/original/DT1348.jpg" crossorigin="anonymous"/>
-      <img id="art07" src="https://images.metmuseum.org/CRDImages/ep/original/DT875.jpg"  crossorigin="anonymous"/>
-      <img id="art08" src="https://images.metmuseum.org/CRDImages/ep/original/DT1502.jpg" crossorigin="anonymous"/>
-      <img id="art09" src="https://images.metmuseum.org/CRDImages/ep/original/DT3829.jpg" crossorigin="anonymous"/>
-      <img id="art10" src="https://images.metmuseum.org/CRDImages/ep/original/DT1877.jpg" crossorigin="anonymous"/>
-      <img id="art11" src="https://images.metmuseum.org/CRDImages/ep/original/DT1569.jpg" crossorigin="anonymous"/>
-      <img id="art12" src="https://images.metmuseum.org/CRDImages/ep/original/DT700.jpg"  crossorigin="anonymous"/>
-      <!-- Floor and ceiling textures -->
-      <img id="floor-tex"   src="https://cdn.aframe.io/a-painter/images/floor.jpg" crossorigin="anonymous"/>
-    </a-assets>
+<a-scene
+  renderer="antialias:true; colorManagement:true"
+  loading-screen="backgroundColor:#111122; dotsColor:#aaa"
+  vr-mode-ui="enabled:true">
 
-    <!-- Sky -->
-    <a-sky color="#1a1a2e"></a-sky>
+  <!-- Sky -->
+  <a-sky color="#111122"></a-sky>
 
-    <!-- Lighting -->
-    <a-light type="ambient"      color="#fff" intensity="0.45"></a-light>
-    <a-light type="directional"  color="#fff" intensity="0.7" position="0 6 -4" cast-shadow="true"></a-light>
-    <a-light type="point" color="#ffe8c0" intensity="0.6" position="0 4.5 0"></a-light>
+  <!-- Lighting -->
+  <a-light type="ambient" intensity="0.5" color="#ffffff"></a-light>
+  <a-light type="directional" intensity="0.7" position="2 6 -3"></a-light>
+  <a-light type="point" intensity="0.5" color="#ffe8c0" position="0 3.8 0"></a-light>
+  <a-light type="point" intensity="0.3" color="#ffe8c0" position="-9 3.8 0"></a-light>
+  <a-light type="point" intensity="0.3" color="#ffe8c0" position=" 9 3.8 0"></a-light>
 
-    <!-- Gallery room: two wings meeting in a central hall -->
-    <!-- Floor -->
-    <a-plane rotation="-90 0 0" width="28" height="14" position="0 0 0"
-             material="src: #floor-tex; repeat: 14 7; roughness: 0.8; metalness: 0.1"></a-plane>
-    <!-- Ceiling -->
-    <a-plane rotation="90 0 0" width="28" height="14" position="0 4 0"
-             material="color: #f0ece0; roughness: 1"></a-plane>
+  <!-- Floor -->
+  <a-plane rotation="-90 0 0" width="28" height="14" position="0 0 0"
+           material="color:#7a6248; roughness:0.9"></a-plane>
 
-    <!-- Walls - north, south, east, west -->
-    <a-box width="28" height="4" depth="0.2" position="0  2  7" material="color: #f5f0e8; roughness: 0.9"></a-box>
-    <a-box width="28" height="4" depth="0.2" position="0  2 -7" material="color: #f5f0e8; roughness: 0.9"></a-box>
-    <a-box width="0.2" height="4" depth="14" position="-14 2  0" material="color: #f5f0e8; roughness: 0.9"></a-box>
-    <a-box width="0.2" height="4" depth="14" position=" 14 2  0" material="color: #f5f0e8; roughness: 0.9"></a-box>
+  <!-- Ceiling -->
+  <a-plane rotation="90 0 0" width="28" height="14" position="0 4 0"
+           material="color:#f0ece0; roughness:1"></a-plane>
 
-    <!-- Baseboard trim -->
-    <a-box width="28"  height="0.15" depth="0.22" position="0    0.075  7"    material="color:#d4c9a8"></a-box>
-    <a-box width="28"  height="0.15" depth="0.22" position="0    0.075 -7"    material="color:#d4c9a8"></a-box>
-    <a-box width="0.22" height="0.15" depth="14"  position="-14  0.075  0"    material="color:#d4c9a8"></a-box>
-    <a-box width="0.22" height="0.15" depth="14"  position=" 14  0.075  0"    material="color:#d4c9a8"></a-box>
+  <!-- Walls -->
+  <a-box width="28" height="4" depth="0.15" position="0 2  7"   material="color:#f0ebe2"></a-box>
+  <a-box width="28" height="4" depth="0.15" position="0 2 -7"   material="color:#f0ebe2"></a-box>
+  <a-box width="0.15" height="4" depth="14" position="-14 2 0"  material="color:#f0ebe2"></a-box>
+  <a-box width="0.15" height="4" depth="14" position=" 14 2 0"  material="color:#f0ebe2"></a-box>
 
-    <!-- ARTWORKS
-         Layout: 6 paintings on north wall, 6 on south wall
-         North wall (z=6.8): x = -11, -7, -3, 3, 7, 11
-         South wall (z=-6.8): same x positions, facing north -->
+  <!-- Baseboard -->
+  <a-box width="28"  height="0.12" depth="0.18" position="0   0.06  7"   material="color:#c8b89a"></a-box>
+  <a-box width="28"  height="0.12" depth="0.18" position="0   0.06 -7"   material="color:#c8b89a"></a-box>
+  <a-box width="0.18" height="0.12" depth="14" position="-14  0.06  0"   material="color:#c8b89a"></a-box>
+  <a-box width="0.18" height="0.12" depth="14" position=" 14  0.06  0"   material="color:#c8b89a"></a-box>
 
-    <!-- North wall artworks (face south, rotation 0 0 0) -->
-    <a-entity id="aw1"  artwork="src:#art01; title:Wheat Field with Cypresses; artist:Vincent van Gogh; year:1889; desc:One of Van Gogh&apos;s most celebrated works — a turbulent yet joyful vision of a Provençal landscape in summer."
-              position="-11 2.1 6.75" rotation="0 180 0"></a-entity>
-    <a-entity id="aw2"  artwork="src:#art02; title:Self-Portrait with a Straw Hat; artist:Vincent van Gogh; year:1887; desc:Painted during Van Gogh&apos;s time in Paris, this self-portrait shows his evolving Impressionist brushwork."
-              position="-7  2.1 6.75" rotation="0 180 0"></a-entity>
-    <a-entity id="aw3"  artwork="src:#art03; title:The Dance Class; artist:Edgar Degas; year:1874; desc:Degas captures the rigour behind Parisian ballet — young dancers rehearse under the eye of the ballet master Jules Perrot."
-              position="-3  2.1 6.75" rotation="0 180 0"></a-entity>
-    <a-entity id="aw4"  artwork="src:#art04; title:Madame X; artist:John Singer Sargent; year:1884; desc:A scandalous sensation at the 1884 Paris Salon — Sargent&apos;s portrait of Virginie Amélie Gautreau in a black satin gown."
-              position=" 3  2.1 6.75" rotation="0 180 0"></a-entity>
-    <a-entity id="aw5"  artwork="src:#art05; title:Young Woman with a Water Pitcher; artist:Johannes Vermeer; year:1662; desc:A masterpiece of light and quiet domesticity. Vermeer renders a woman by a window with extraordinary subtlety."
-              position=" 7  2.1 6.75" rotation="0 180 0"></a-entity>
-    <a-entity id="aw6"  artwork="src:#art06; title:The Card Players; artist:Paul Cézanne; year:1890; desc:One of five versions of this subject — Cézanne distills peasant life into monumental geometric calm."
-              position=" 11 2.1 6.75" rotation="0 180 0"></a-entity>
+  <!-- ── NORTH WALL paintings (facing south = rotation 0 180 0) ── -->
+  <a-entity artwork="
+    title: Wheat Field with Cypresses;
+    artist: Vincent van Gogh;
+    year: 1889;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg;
+    desc: A turbulent yet joyful vision of a Provencal summer — cypress and wheat swirl beneath a churning sky."
+    position="-11 2.1 6.8" rotation="0 180 0"></a-entity>
 
-    <!-- South wall artworks (face north, rotation 0 0 0) -->
-    <a-entity id="aw7"  artwork="src:#art07; title:Washington Crossing the Delaware; artist:Emanuel Leutze; year:1851; desc:An iconic image of American resolve — General Washington leads his troops across the icy Delaware River on Christmas night 1776."
-              position="-11 2.1 -6.75" rotation="0 0 0"></a-entity>
-    <a-entity id="aw8"  artwork="src:#art08; title:Aristotle with a Bust of Homer; artist:Rembrandt van Rijn; year:1653; desc:Rembrandt&apos;s meditation on fame, wisdom, and the passage of time — the philosopher rests his hand on the blind poet&apos;s head."
-              position="-7  2.1 -6.75" rotation="0 0 0"></a-entity>
-    <a-entity id="aw9"  artwork="src:#art09; title:The Gulf Stream; artist:Winslow Homer; year:1899; desc:A stranded sailor drifts in shark-infested waters while waterspouts loom in the distance. Homer&apos;s most powerful seascape."
-              position="-3  2.1 -6.75" rotation="0 0 0"></a-entity>
-    <a-entity id="aw10" artwork="src:#art10; title:Still Life with Peaches; artist:Paul Cézanne; year:1889; desc:Cézanne&apos;s still lifes were laboratories for his radical rethinking of pictorial space — every angle slightly shifted."
-              position=" 3  2.1 -6.75" rotation="0 0 0"></a-entity>
-    <a-entity id="aw11" artwork="src:#art11; title:Sunflowers; artist:Vincent van Gogh; year:1888; desc:Painted for the bedroom Van Gogh prepared for Gauguin in Arles — the yellow series that became an emblem of modern art."
-              position=" 7  2.1 -6.75" rotation="0 0 0"></a-entity>
-    <a-entity id="aw12" artwork="src:#art12; title:Water Lilies; artist:Claude Monet; year:1906; desc:From Monet&apos;s grand decorative cycle — the lily pond at Giverny transformed into shimmering colour and reflection."
-              position=" 11 2.1 -6.75" rotation="0 0 0"></a-entity>
+  <a-entity artwork="
+    title: Self-Portrait with a Straw Hat;
+    artist: Vincent van Gogh;
+    year: 1887;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DT1502_cropped2.jpg;
+    desc: Painted in Paris, this self-portrait reveals Van Gogh rapidly absorbing Impressionist colour and brushwork."
+    position="-7 2.1 6.8" rotation="0 180 0"></a-entity>
 
-    <!-- Camera rig with teleport and snap-turn -->
-    <a-entity id="rig" position="0 0 0">
-      <a-entity id="camera"
-        camera="fov: 80"
-        look-controls="pointerLockEnabled: false"
-        wasd-controls="fly: false"
-        position="0 1.6 0">
-      </a-entity>
+  <a-entity artwork="
+    title: The Dance Class;
+    artist: Edgar Degas;
+    year: 1874;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP-20101-001.jpg;
+    desc: Degas captures the rigour behind Parisian ballet — young dancers rehearse under the eye of Jules Perrot."
+    position="-3 2.1 6.8" rotation="0 180 0"></a-entity>
 
-      <!-- Left controller: teleport -->
-      <a-entity id="left-ctrl"
-        hand-controls="handedness: left"
-        teleport-controls="cameraRig: #rig; teleportOrigin: #camera; landingNormal: 0 1 0; landingMaxAngle: 45; maxLength: 20; curveLineColor: #44cc88; curveHitColor: #44cc88">
-      </a-entity>
+  <a-entity artwork="
+    title: Young Woman with a Water Pitcher;
+    artist: Johannes Vermeer;
+    year: ca. 1662;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP353257.jpg;
+    desc: A masterpiece of quiet domesticity. Vermeer renders morning light through a window with extraordinary subtlety."
+    position="3 2.1 6.8" rotation="0 180 0"></a-entity>
 
-      <!-- Right controller: interact -->
-      <a-entity id="right-ctrl"
-        hand-controls="handedness: right"
-        raycaster="objects: [artwork]; far: 20; lineColor: #fff; lineOpacity: 0.4"
-        cursor="fuse: false">
-      </a-entity>
+  <a-entity artwork="
+    title: Aristotle with a Bust of Homer;
+    artist: Rembrandt van Rijn;
+    year: 1653;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP-30758-001.jpg;
+    desc: Rembrandt meditates on fame, wisdom, and time — the philosopher rests his hand on the blind poet's head."
+    position="7 2.1 6.8" rotation="0 180 0"></a-entity>
+
+  <a-entity artwork="
+    title: Irises;
+    artist: Vincent van Gogh;
+    year: 1890;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP346474.jpg;
+    desc: Painted in the asylum at Saint-Remy, these irises pulse with life — a meditation on nature and survival."
+    position="11 2.1 6.8" rotation="0 180 0"></a-entity>
+
+  <!-- ── SOUTH WALL paintings (facing north = rotation 0 0 0) ── -->
+  <a-entity artwork="
+    title: Washington Crossing the Delaware;
+    artist: Emanuel Leutze;
+    year: 1851;
+    img: https://images.metmuseum.org/CRDImages/ad/original/DP215410.jpg;
+    desc: An icon of American resolve — Washington leads troops across the icy Delaware on Christmas night, 1776."
+    position="-11 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <a-entity artwork="
+    title: Hurricane, Bahamas;
+    artist: Winslow Homer;
+    year: 1898;
+    img: https://images.metmuseum.org/CRDImages/ad/original/DP-17779-001.jpg;
+    desc: Homer's watercolour captures a man bracing against a tropical storm with raw immediacy."
+    position="-7 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <a-entity artwork="
+    title: Still Life with Apples;
+    artist: Paul Cezanne;
+    year: ca. 1890;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DT47.jpg;
+    desc: Cezanne's still lifes were laboratories for a radical rethinking of pictorial space — each angle slightly shifted."
+    position="-3 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <a-entity artwork="
+    title: The Abduction of the Sabine Women;
+    artist: Nicolas Poussin;
+    year: 1633-34;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP-29324-001.jpg;
+    desc: Poussin stages the legendary Roman abduction with Baroque energy and classical architecture."
+    position="3 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <a-entity artwork="
+    title: Cypresses;
+    artist: Vincent van Gogh;
+    year: 1889;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DP130999.jpg;
+    desc: Cypresses — symbols of death and eternity — erupt skyward from the Saint-Remy landscape in Van Gogh's flame-like strokes."
+    position="7 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <a-entity artwork="
+    title: Van Gogh's Shoes;
+    artist: Vincent van Gogh;
+    year: 1888;
+    img: https://images.metmuseum.org/CRDImages/ep/original/DT1947.jpg;
+    desc: These worn boots became famous through Heidegger's philosophical meditation on peasant labour and Van Gogh's art."
+    position="11 2.1 -6.8" rotation="0 0 0"></a-entity>
+
+  <!-- ── Camera rig with locomotion ── -->
+  <a-entity id="rig" position="0 0 3" movement-controls="fly:false; speed:0.15">
+    <a-entity id="head"
+      camera="fov:80"
+      look-controls="pointerLockEnabled:false"
+      position="0 1.6 0">
+      <!-- Gaze / mouse cursor for desktop -->
+      <a-cursor
+        fuse="false"
+        raycaster="objects:.clickable; far:20"
+        material="color:white; opacity:0.8"
+        geometry="primitive:ring; radiusInner:0.01; radiusOuter:0.015"
+        position="0 0 -0.5">
+      </a-cursor>
     </a-entity>
 
-    <!-- Desktop fallback cursor -->
-    <a-entity camera-cursor></a-entity>
+    <!-- Quest controllers -->
+    <a-entity hand-controls="handedness:left"
+      laser-controls="handedness:left"
+      raycaster="objects:.clickable; far:20; lineColor:#44cc88; lineOpacity:0.6">
+    </a-entity>
+    <a-entity hand-controls="handedness:right"
+      laser-controls="handedness:right"
+      raycaster="objects:.clickable; far:20; lineColor:#44cc88; lineOpacity:0.6">
+    </a-entity>
+  </a-entity>
 
-  </a-scene>
+</a-scene>
 
-  <script>
-    // ── Artwork component ──────────────────────────────────────────────────────
-    AFRAME.registerComponent('artwork', {
-      schema: {
-        src:    { type: 'selector' },
-        title:  { type: 'string' },
-        artist: { type: 'string' },
-        year:   { type: 'string' },
-        desc:   { type: 'string' }
-      },
-      init() {
-        const d = this.data;
-        const el = this.el;
+<script>
+AFRAME.registerComponent('artwork', {
+  schema: {
+    title:  { type: 'string' },
+    artist: { type: 'string' },
+    year:   { type: 'string' },
+    img:    { type: 'string' },
+    desc:   { type: 'string' }
+  },
 
-        // Frame
-        const frame = document.createElement('a-box');
-        frame.setAttribute('width',  '2.1');
-        frame.setAttribute('height', '1.65');
-        frame.setAttribute('depth',  '0.06');
-        frame.setAttribute('material', 'color:#3a2a18; roughness:0.7; metalness:0.3');
-        el.appendChild(frame);
+  init() {
+    const d = this.data;
 
-        // Canvas
-        const canvas = document.createElement('a-plane');
-        canvas.setAttribute('width',  '1.9');
-        canvas.setAttribute('height', '1.45');
-        canvas.setAttribute('position', '0 0 0.04');
-        canvas.setAttribute('material', `src:${d.src.id ? '#'+d.src.id : d.src}; roughness:0.9`);
-        el.appendChild(canvas);
+    // Frame
+    const frame = document.createElement('a-box');
+    frame.setAttribute('width', '2.1');
+    frame.setAttribute('height', '1.6');
+    frame.setAttribute('depth', '0.05');
+    frame.setAttribute('material', 'color:#2e1f0e; roughness:0.6; metalness:0.3');
+    this.el.appendChild(frame);
 
-        // Wall label
-        const label = document.createElement('a-text');
-        label.setAttribute('value', `${d.title}\n${d.artist}, ${d.year}`);
-        label.setAttribute('align', 'center');
-        label.setAttribute('width', '1.8');
-        label.setAttribute('color', '#222');
-        label.setAttribute('position', '0 -1.05 0.04');
-        label.setAttribute('font', 'dejavu');
-        el.appendChild(label);
+    // Painting surface — load image directly, no preload
+    const painting = document.createElement('a-plane');
+    painting.setAttribute('width', '1.9');
+    painting.setAttribute('height', '1.4');
+    painting.setAttribute('position', '0 0 0.03');
+    painting.setAttribute('material', `src:${d.img}; roughness:1; shader:flat`);
+    this.el.appendChild(painting);
 
-        // Invisible hit target for raycaster
-        const hit = document.createElement('a-plane');
-        hit.setAttribute('width',  '2.1');
-        hit.setAttribute('height', '1.65');
-        hit.setAttribute('material', 'opacity:0; transparent:true; side:double');
-        hit.setAttribute('position', '0 0 0.07');
-        hit.classList.add('clickable');
-        el.appendChild(hit);
+    // Wall label below frame
+    const label = document.createElement('a-text');
+    label.setAttribute('value', `${d.title}\n${d.artist}  ${d.year}`);
+    label.setAttribute('align', 'center');
+    label.setAttribute('width', '1.8');
+    label.setAttribute('color', '#222222');
+    label.setAttribute('position', '0 -1.0 0.03');
+    this.el.appendChild(label);
 
-        // Click → show overlay
-        hit.addEventListener('click', () => this.showPlaque());
-        hit.addEventListener('mouseenter', () => {
-          frame.setAttribute('material', 'color:#6a4a28');
-        });
-        hit.addEventListener('mouseleave', () => {
-          frame.setAttribute('material', 'color:#3a2a18');
-        });
+    // Invisible hit plane for clicks
+    const hit = document.createElement('a-plane');
+    hit.setAttribute('width', '2.1');
+    hit.setAttribute('height', '1.6');
+    hit.setAttribute('position', '0 0 0.06');
+    hit.setAttribute('material', 'opacity:0; transparent:true; side:double');
+    hit.classList.add('clickable');
+    this.el.appendChild(hit);
 
-        el.setAttribute('class', 'artwork');
-      },
+    hit.addEventListener('click', () => this._showPlaque());
+    hit.addEventListener('mouseenter', () =>
+      frame.setAttribute('material', 'color:#7a5230; roughness:0.6; metalness:0.3'));
+    hit.addEventListener('mouseleave', () =>
+      frame.setAttribute('material', 'color:#2e1f0e; roughness:0.6; metalness:0.3'));
+  },
 
-      showPlaque() {
-        const d = this.data;
-        const ov = document.getElementById('plaque-overlay');
-        document.getElementById('po-title').textContent = d.title;
-        document.getElementById('po-meta').textContent  = `${d.artist} · ${d.year}`;
-        document.getElementById('po-desc').textContent  = d.desc;
-        ov.style.display = 'block';
-        clearTimeout(this._hideTimer);
-        this._hideTimer = setTimeout(() => ov.style.display = 'none', 7000);
-      }
-    });
-
-    // ── Desktop cursor fallback ────────────────────────────────────────────────
-    AFRAME.registerComponent('camera-cursor', {
-      init() {
-        // Add a gaze cursor for desktop/non-VR viewing
-        const cam = document.getElementById('camera');
-        const cursor = document.createElement('a-entity');
-        cursor.setAttribute('cursor', 'rayOrigin: mouse');
-        cursor.setAttribute('raycaster', 'objects: .clickable; far: 20');
-        cam.appendChild(cursor);
-      }
-    });
-  </script>
+  _showPlaque() {
+    const d = this.data;
+    document.getElementById('p-title').textContent = d.title;
+    document.getElementById('p-meta').textContent  = `${d.artist} · ${d.year}`;
+    document.getElementById('p-desc').textContent  = d.desc;
+    const el = document.getElementById('plaque');
+    el.style.display = 'block';
+    clearTimeout(this._t);
+    this._t = setTimeout(() => el.style.display = 'none', 7000);
+  }
+});
+</script>
 </body>
 </html>
